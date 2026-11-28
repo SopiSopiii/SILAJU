@@ -27,6 +27,8 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--color-primary); color: #fff; padding: 10px 14px; z-index: 1001; border-radius: var(--radius-md); }
+.skip-link:focus { left: 12px; top: 12px; }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -272,3 +274,14 @@ form input:focus, form select:focus, form textarea:focus { outline: none; border
 /* filter transition */
 .project-card { transition: opacity var(--transition-smooth), transform var(--transition-smooth); }
 .project-card.hiding { opacity: 0; transform: translateY(8px); }
+
+/* Touch targets & cursor */
+.service-card { cursor: pointer; }
+.filter-btn, .hamburger, .nav-cta, .svc-link { min-height: 44px; }
+.filter-btn { min-width: 44px; }
+.hamburger { min-width: 44px; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
