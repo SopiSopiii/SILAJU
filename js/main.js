@@ -93,8 +93,9 @@ function applyFilter(f) {
 }
 filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
-    filterBtns.forEach((b) => b.classList.remove('active'));
+    filterBtns.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
     btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
     applyFilter(btn.dataset.filter);
   });
   btn.addEventListener('keydown', (e) => {
