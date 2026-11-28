@@ -146,7 +146,7 @@ button { font-family: inherit; cursor: pointer; }
 /* BENTO */
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 @media (max-width: 1023px) { .bento { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 767px) { .bento { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .bento { display: flex; flex-direction: column; gap: 16px; } .bento > * { flex: 1 0 auto; } }
 .bento-card {
   background: var(--color-bg-surface); border: 1px solid var(--color-border);
   border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-card);
@@ -174,11 +174,11 @@ button { font-family: inherit; cursor: pointer; }
 .bento-strip {
   grid-column: span 4; display: flex; justify-content: space-around; gap: 12px;
   background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
-  padding: 16px 24px; box-shadow: var(--shadow-card);
+  padding: 16px 24px; box-shadow: var(--shadow-card); min-width: 0; max-width: 100%;
 }
-.bento-strip div { text-align: center; }
-.bento-strip strong { display: block; color: var(--color-primary); font-size: 1.05rem; }
-.bento-strip span { font-size: 0.8rem; color: var(--color-text-muted); }
+.bento-strip div { text-align: center; min-width: 0; }
+.bento-strip strong { display: block; color: var(--color-primary); font-size: 1.05rem; word-break: break-word; }
+.bento-strip span { font-size: 0.8rem; color: var(--color-text-muted); word-break: break-word; }
 @media (max-width: 767px) { .bento-strip { flex-direction: column; } }
 
 /* SERVICES */
