@@ -60,7 +60,7 @@ button { font-family: inherit; cursor: pointer; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 700; color: var(--color-primary); }
 .brand span { font-size: 1.1rem; }
 .nav-links { display: flex; gap: 20px; margin-left: auto; }
-.nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--color-text-muted); transition: color var(--transition-fast); }
+.nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--color-text-muted); transition: color var(--transition-fast); min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; }
 .nav-links a:hover { color: var(--color-primary); }
 .nav-cta {
   background: var(--color-accent); color: var(--color-text-main); border: none;
