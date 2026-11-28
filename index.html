@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SILAJU — Sistem Informasi Layanan Jalan dan Jembatan Terpadu</title>
+  <meta name="description" content="Portal layanan Bidang Jalan dan Jembatan Dinas PUPR Kota Banjarmasin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="top-accent"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#beranda">
+        <img src="assets/logo-placeholder.svg" alt="Logo PUPR" width="36" height="36" />
+        <span>SILAJU</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#data">Data</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#pantauan">Pantauan</a>
+        <a href="#pengaduan">Pengaduan</a>
+      </nav>
+      <button class="nav-cta" id="navReportBtn">Lapor Kerusakan</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill"><span class="dot"></span>Bidang Jalan &amp; Jembatan • Dinas PUPR Kota Banjarmasin</span>
+          <h1>Mewujudkan Konektivitas Jalan &amp; Jembatan yang Andal di Kota Seribu Sungai.</h1>
+          <p class="hero-sub">Layanan pemeliharaan jalan kota, rehabilitasi jembatan, dan rekomendasi teknis infrastruktur terpadu untuk masyarakat Banjarmasin.</p>
+          <div class="hero-cta">
+            <a class="btn btn-accent" href="#pengaduan">Lapor Kerusakan Sekarang</a>
+            <a class="btn btn-outline" href="#layanan">Lihat Layanan &amp; SOP</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="telemetry">
+            <div class="tel-row"><span>Unit Reaksi Cepat (TRC)</span><strong>Siaga</strong></div>
+            <div class="tel-row"><span>Cakupan Wilayah</span><strong>5 Kecamatan</strong></div>
+            <div class="tel-row"><span>Kanal Aduan</span><strong>WA &amp; SP4N-LAPOR!</strong></div>
+            <svg class="bridge" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M10 90 Q130 10 250 90" fill="none" stroke="#1E3A8A" stroke-width="3"/>
+              <line x1="10" y1="90" x2="250" y2="90" stroke="#F59E0B" stroke-width="2"/>
+              <rect x="60" y="60" width="4" height="30" fill="#1E3A8A"/>
+              <rect x="128" y="38" width="4" height="52" fill="#1E3A8A"/>
+              <rect x="196" y="60" width="4" height="30" fill="#1E3A8A"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA / BENTO -->
+    <section id="data" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Data Infrastruktur Kota</h2>
+          <p>Ringkasan kapasitas dan kinerja Bidang Jalan &amp; Jembatan.</p>
+        </div>
+        <div class="bento">
+          <div class="bento-card bento-primary span-2" data-count="642.50" data-suffix=" km">
+            <span class="bento-label">Total Panjang Jaringan Jalan Kota</span>
+            <div class="bento-num"><span class="counter">0</span></div>
+            <span class="bento-sub">Jalan kolektor &amp; lokal</span>
+          </div>
+          <div class="bento-card" data-count="184" data-suffix=" Unit">
+            <span class="bento-label">Jumlah Jembatan Terdata</span>
+            <div class="bento-num"><span class="counter">0</span></div>
+            <span class="bento-sub">Rangka baja, beton, titian/ulin</span>
+          </div>
+          <div class="bento-card" data-count="92" data-suffix="%">
+            <span class="bento-label">Target Kemantapan &amp; Pemeliharaan</span>
+            <div class="bento-num"><span class="counter">0</span>%</div>
+            <div class="progress"><div class="progress-bar" style="width:0%" data-width="92%"></div></div>
+          </div>
+          <div class="bento-strip span-4">
+            <div><strong>&le; 2&times;24 Jam</strong><span>Waktu Respons Survei</span></div>
+            <div><strong>5 Kecamatan</strong><span>Cakupan Wilayah</span></div>
+            <div><strong>Terintegrasi</strong><span>SP4N-LAPOR! &amp; WA</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section id="layanan" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Katalog Layanan &amp; SOP</h2>
+          <p>Persyaratan administrasi dan teknis tiap layanan.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card" data-modal="m1">
+            <span class="svc-num">01</span>
+            <div class="svc-icon">&#128736;</div>
+            <h3>Pemeliharaan Rutin &amp; Berkala Jalan Kota</h3>
+            <p>Penambalan lubang (patching), pelapisan ulang aspal (overlay), serta pembersihan bahu dan drainase tepi jalan.</p>
+            <button class="svc-link" data-modal="m1">Lihat Syarat &amp; Alur SOP &rarr;</button>
+          </article>
+          <article class="service-card" data-modal="m2">
+            <span class="svc-num">02</span>
+            <div class="svc-icon">&#127959;</div>
+            <h3>Pembangunan &amp; Rehabilitasi Jembatan</h3>
+            <p>Peningkatan struktur jembatan penghubung antar-kawasan, perbaikan oprit jembatan, dan penggantian lantai jembatan.</p>
+            <button class="svc-link" data-modal="m2">Lihat Syarat &amp; Alur SOP &rarr;</button>
+          </article>
+          <article class="service-card" data-modal="m3">
+            <span class="svc-num">03</span>
+            <div class="svc-icon">&#128203;</div>
+            <h3>Rekomendasi Teknis Pemanfaatan Bagian Jalan (Rumija)</h3>
+            <p>Penerbitan rekomendasi teknis untuk pekerjaan galian jaringan utilitas dan jalan masuk.</p>
+            <button class="svc-link" data-modal="m3">Lihat Syarat &amp; Alur SOP &rarr;</button>
+          </article>
+          <article class="service-card" data-modal="m4">
+            <span class="svc-num">04</span>
+            <div class="svc-icon">&#9888;</div>
+            <h3>Tim Reaksi Cepat (TRC) Penanganan Darurat</h3>
+            <p>Penanganan sementara pada titik kerusakan jalan atau oprit jembatan yang membahayakan keselamatan pengguna jalan.</p>
+            <button class="svc-link" data-modal="m4">Lihat Syarat &amp; Alur SOP &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTAUAN -->
+    <section id="pantauan" class="section">
+      <div class="container">
+        <div class="pantau-head">
+          <div>
+            <h2>Pantauan Titik Infrastruktur</h2>
+            <p>Dokumentasi kegiatan lapangan di Kota Banjarmasin.</p>
+          </div>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Semua Titik</button>
+            <button class="filter-btn" data-filter="jalan">Ruas Jalan</button>
+            <button class="filter-btn" data-filter="jembatan">Jembatan</button>
+          </div>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-cat="jalan">
+            <div class="project-img">
+              <img src="assets/img/placeholder.svg" alt="Jl. Brigjen H. Hasan Basri" />
+              <span class="badge badge-progress">Dalam Pengerjaan</span>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">Ruas Jalan • Banjarmasin Utara</span>
+              <h3>Jl. Brigjen H. Hasan Basri</h3>
+              <p>Overlay Aspal Hotmix</p>
+            </div>
+          </article>
+          <article class="project-card" data-cat="jembatan">
+            <div class="project-img">
+              <img src="assets/img/placeholder.svg" alt="Jembatan Pasar Lama" />
+              <span class="badge badge-done">Selesai</span>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">Jembatan • Banjarmasin Tengah</span>
+              <h3>Jembatan Pasar Lama</h3>
+              <p>Perbaikan Oprit &amp; Lantai Jembatan</p>
+            </div>
+          </article>
+          <article class="project-card" data-cat="jalan">
+            <div class="project-img">
+              <img src="assets/img/placeholder.svg" alt="Jl. Pangeran Antasari" />
+              <span class="badge badge-survey">Survei Lapangan</span>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">Ruas Jalan • Banjarmasin Timur</span>
+              <h3>Jl. Pangeran Antasari</h3>
+              <p>Penambalan Lubang (Patching)</p>
+            </div>
+          </article>
+          <article class="project-card" data-cat="jembatan">
+            <div class="project-img">
+              <img src="assets/img/placeholder.svg" alt="Jembatan Sungai Jingah" />
+              <span class="badge badge-progress">Dalam Pengerjaan</span>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">Jembatan • Banjarmasin Utara</span>
+              <h3>Jembatan Sungai Jingah</h3>
+              <p>Perkuatan Struktur Jembatan</p>
+            </div>
+          </article>
+          <article class="project-card" data-cat="jalan">
+            <div class="project-img">
+              <img src="assets/img/placeholder.svg" alt="Jl. Ahmad Yani" />
+              <span class="badge badge-done">Selesai</span>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">Ruas Jalan • Banjarmasin Selatan</span>
+              <h3>Jl. Ahmad Yani</h3>
+              <p>Pemeliharaan Rutin</p>
+            </div>
+          </article>
+          <article class="project-card" data-cat="jembatan">
+            <div class="project-img">
+              <img src="assets/img/placeholder.svg" alt="Jembatan Antasari" />
+              <span class="badge badge-survey">Survei Lapangan</span>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">Jembatan • Banjarmasin Barat</span>
+              <h3>Jembatan Antasari</h3>
+              <p>Rehabilitasi Jembatan</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGADUAN -->
+    <section id="pengaduan" class="section">
+      <div class="container">
+        <div class="pengaduan-grid">
+          <div class="form-card">
+            <div class="form-head">Formulir Laporan Cepat</div>
+            <form id="reportForm">
+              <label>Nama Pelapor
+                <input type="text" id="nama" required placeholder="Nama lengkap" />
+              </label>
+              <label>Kategori Infrastruktur
+                <select id="kategori" required>
+                  <option value="">Pilih kategori</option>
+                  <option>Jalan Rusak/Berlubang</option>
+                  <option>Jembatan Rusak</option>
+                  <option>Drainase Tepi Jalan</option>
+                  <option>Galian Utilitas Belum Rapi</option>
+                </select>
+              </label>
+              <label>Kecamatan
+                <select id="kecamatan" required>
+                  <option value="">Pilih kecamatan</option>
+                  <option>Banjarmasin Utara</option>
+                  <option>Banjarmasin Tengah</option>
+                  <option>Banjarmasin Timur</option>
+                  <option>Banjarmasin Selatan</option>
+                  <option>Banjarmasin Barat</option>
+                </select>
+              </label>
+              <label>Nama Jalan / Patokan Lokasi
+                <input type="text" id="lokasi" required placeholder="Contoh: Jl. Ahmad Yani km 2" />
+              </label>
+              <label>Keterangan Singkat
+                <textarea id="keterangan" required rows="3" placeholder="Deskripsi kerusakan"></textarea>
+              </label>
+              <button type="submit" class="btn btn-accent btn-block">Kirim Laporan via WhatsApp</button>
+            </form>
+          </div>
+          <div class="side-cards">
+            <div class="side-card sp4n">
+              <h3>SP4N-LAPOR!</h3>
+              <p>Kanal pengaduan resmi pemerintah nasional. Laporkan kerusakan infrastruktur melalui portal resmi.</p>
+              <a class="btn btn-primary" href="https://www.lapor.go.id" target="_blank" rel="noopener">Buka SP4N-LAPOR!</a>
+            </div>
+            <div class="side-card office">
+              <h3>Kantor Bidang Jalan &amp; Jembatan</h3>
+              <p>Jl. Brigjen H. Hasan Basri No. 82, Sungai Miai, Kec. Banjarmasin Utara, Kota Banjarmasin, Kalimantan Selatan</p>
+              <p><strong>Jam Pelayanan:</strong> Senin–Jumat, 08.00–16.00 WITA</p>
+              <a class="btn btn-outline" href="https://maps.google.com/?q=Jl.+Brigjen+H.+Hasan+Basri+No.+82+Banjarmasin" target="_blank" rel="noopener">Buka Lokasi di Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Bidang Jalan dan Jembatan — Dinas PUPR Kota Banjarmasin. SILAJU.</p>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal" id="modalOverlay" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-est" id="modalEst"></p>
+      <ul id="modalList"></ul>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
