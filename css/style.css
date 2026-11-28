@@ -1,19 +1,19 @@
 :root {
-  --color-primary: #1E3A8A;
-  --color-primary-dark: #172554;
-  --color-primary-light: #EFF6FF;
-  --color-accent: #F59E0B;
-  --color-accent-hover: #D97706;
-  --color-accent-soft: #FFFBEB;
-  --color-bg-canvas: #F8FAFC;
+  --color-primary: #2d4a2b;
+  --color-primary-dark: #22331f;
+  --color-primary-light: #eef2e8;
+  --color-accent: #a4ac86;
+  --color-accent-hover: #8b976f;
+  --color-accent-soft: #f3f4e8;
+  --color-bg-canvas: #faf9f6;
   --color-bg-surface: #FFFFFF;
-  --color-text-main: #0F172A;
-  --color-text-muted: #475569;
-  --color-text-light: #64748B;
-  --color-border: rgba(30, 58, 138, 0.12);
-  --color-border-strong: rgba(30, 58, 138, 0.28);
-  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-text-main: #22331f;
+  --color-text-muted: #5a6b52;
+  --color-text-light: #7d8471;
+  --color-border: rgba(45, 74, 43, 0.12);
+  --color-border-strong: rgba(45, 74, 43, 0.28);
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -45,7 +45,7 @@ button { font-family: inherit; cursor: pointer; }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 @media (max-width: 767px) { .container { padding: 0 16px; } }
 
-.top-accent { height: 3px; background: linear-gradient(90deg, #1E3A8A, #F59E0B); }
+.top-accent { height: 3px; background: linear-gradient(90deg, #2d4a2b, #a4ac86); }
 
 /* NAVBAR */
 .navbar {
@@ -63,7 +63,7 @@ button { font-family: inherit; cursor: pointer; }
 .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--color-text-muted); transition: color var(--transition-fast); }
 .nav-links a:hover { color: var(--color-primary); }
 .nav-cta {
-  background: var(--color-accent); color: #172554; border: none;
+  background: var(--color-accent); color: #22331f; border: none;
   padding: 10px 18px; border-radius: var(--radius-md); font-weight: 600; font-size: 0.9rem;
   transition: background var(--transition-fast), transform var(--transition-fast);
 }
@@ -113,7 +113,7 @@ button { font-family: inherit; cursor: pointer; }
   padding: 12px 22px; border-radius: var(--radius-md); font-weight: 600; font-size: 0.95rem;
   border: 2px solid transparent; transition: all var(--transition-fast);
 }
-.btn-accent { background: var(--color-accent); color: #172554; }
+.btn-accent { background: var(--color-accent); color: #22331f; }
 .btn-accent:hover { background: var(--color-accent-hover); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 .btn-outline { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
 .btn-outline:hover { background: var(--color-primary); color: #fff; }
@@ -156,7 +156,7 @@ button { font-family: inherit; cursor: pointer; }
 .bento-card::before { top: 10px; left: 10px; border-top: 2px solid var(--color-accent); border-left: 2px solid var(--color-accent); }
 .bento-card::after { bottom: 10px; right: 10px; border-bottom: 2px solid var(--color-primary); border-right: 2px solid var(--color-primary); }
 .bento-primary {
-  grid-column: span 2; background: linear-gradient(135deg, #1E3A8A, #172554); color: #fff;
+  grid-column: span 2; background: linear-gradient(135deg, #2d4a2b, #22331f); color: #fff;
 }
 .bento-primary .bento-label, .bento-primary .bento-sub { color: rgba(255,255,255,0.8); }
 .bento-primary .bento-num { color: #fff; }
@@ -269,7 +269,7 @@ form input:focus, form select:focus, form textarea:focus { outline: none; border
 .modal-dialog ul { list-style: none; padding: 0; margin: 0; }
 .modal-dialog li { padding: 8px 0 8px 28px; position: relative; color: var(--color-text-muted); font-size: 0.9rem; border-bottom: 1px solid var(--color-border); }
 .modal-dialog li:last-child { border-bottom: none; }
-.modal-dialog li::before { content: ''; position: absolute; left: 0; top: 10px; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F59E0B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center/contain; }
+.modal-dialog li::before { content: ''; position: absolute; left: 0; top: 10px; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232d4a2b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center/contain; }
 
 /* filter transition */
 .project-card { transition: opacity var(--transition-smooth), transform var(--transition-smooth); }
