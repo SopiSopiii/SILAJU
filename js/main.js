@@ -96,8 +96,8 @@ const observer = new IntersectionObserver((entries) => {
     function tick(now) {
       const p = Math.min((now - start) / 1200, 1);
       const val = target * p;
-      const raw = el.dataset.count.includes('.') ? val.toFixed(2).replace('.', ',') : String(Math.round(val));
-      counter.textContent = raw + suffix.trim();
+const raw = el.dataset.count.includes('.') ? val.toFixed(2).replace('.', ',') : String(Math.round(val));
+counter.textContent = raw + suffix;
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
