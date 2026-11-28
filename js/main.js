@@ -1,4 +1,6 @@
 let lastFocus = null;
+document.documentElement.classList.add('js-ready');
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('reduced-motion'); }
 const SOP = {
   m1: {
     title: 'Pemeliharaan Rutin & Berkala Jalan Kota',
@@ -147,3 +149,35 @@ document.getElementById('reportForm').addEventListener('submit', (e) => {
   ].join('\n');
   window.open(`https://wa.me/6281200000000?text=${encodeURIComponent(text)}`, '_blank');
 });
+
+// Scroll-driven motion: reveals, progress bar, bridge draw
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+const progressBar = document.querySelector('.scroll-progress');
+const bridgeArc = document.querySelector('.bridge-arc');
+const hero = document.querySelector('.hero');
+let arcLen = 0;
+if (bridgeArc) { arcLen = bridgeArc.getTotalLength(); bridgeArc.style.strokeDasharray = arcLen; bridgeArc.style.strokeDashoffset = arcLen; }
+
+let rafPending = false;
+function onScroll() {
+  if (rafPending) return;
+  rafPending = true;
+  requestAnimationFrame(() => {
+    rafPending = false;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollY = window.scrollY;
+    const p = docH > 0 ? Math.min(scrollY / docH, 1) : 0;
+    if (progressBar) progressBar.style.transform = `scaleX(${p})`;
+    if (bridgeArc && hero) {
+      const heroH = hero.offsetHeight;
+      const hp = Math.min(Math.max(scrollY / heroH, 0), 1);
+      bridgeArc.style.strokeDashoffset = arcLen * (1 - hp);
+    }
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();

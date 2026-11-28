@@ -143,6 +143,12 @@ button { font-family: inherit; cursor: pointer; }
 .section-head h2, .pantau-head h2 { font-family: var(--font-heading); font-size: clamp(1.5rem, 2.5vw, 2.25rem); letter-spacing: -0.02em; margin: 0 0 6px; }
 .section-head p, .pantau-head p { color: var(--color-text-muted); margin: 0; }
 
+/* SCROLL-DRIVEN MOTION */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 1000; background: linear-gradient(90deg, var(--color-primary), var(--color-accent)); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+.js-ready .reveal { opacity: 1; transform: none; transition: none; }
+.js-ready .reveal.is-visible { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .js-ready .reveal { opacity: 1; transform: none; transition: none; } @media (prefers-reduced-motion: reduce) .js-ready .reveal.is-visible { opacity: 1; transform: none; transition: none; } @media (prefers-reduced-motion: reduce) .scroll-progress { transform: scaleX(1) !important; } @media (prefers-reduced-motion: reduce) .bridge-arc { stroke-dasharray: initial !important; stroke-dashoffset: initial !important; transition: none !important; }
+
 /* BENTO */
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 @media (max-width: 1023px) { .bento { grid-template-columns: repeat(2, 1fr); } }
