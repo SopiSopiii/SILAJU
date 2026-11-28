@@ -1,3 +1,4 @@
+let lastFocus = null;
 const SOP = {
   m1: {
     title: 'Pemeliharaan Rutin & Berkala Jalan Kota',
@@ -60,17 +61,24 @@ document.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('cli
   document.getElementById('navLinks').classList.remove('open');
 }));
 
-let lastFocus = null;
+const hideTimers = new WeakMap();
 const filterBtns = document.querySelectorAll('.filter-btn');
 function applyFilter(f) {
   document.querySelectorAll('.project-card').forEach((card) => {
     const show = f === 'all' || card.dataset.cat === f;
     if (show) {
-      card.classList.remove('hiding');
+      const t = hideTimers.get(card);
+      if (t) { clearTimeout(t); hideTimers.delete(card); }
       card.style.display = '';
+      void card.offsetWidth;
+      requestAnimationFrame(() => card.classList.remove('hiding'));
     } else {
       card.classList.add('hiding');
-      setTimeout(() => { if (card.classList.contains('hiding')) card.style.display = 'none'; }, 300);
+      const t = setTimeout(() => {
+        if (card.classList.contains('hiding')) card.style.display = 'none';
+        hideTimers.delete(card);
+      }, 300);
+      hideTimers.set(card, t);
     }
   });
 }
