@@ -29,12 +29,17 @@ const modalList = document.getElementById('modalList');
 function openModal(id) {
   const d = SOP[id];
   if (!d) return;
+  lastFocus = document.activeElement;
   modalTitle.textContent = d.title;
   modalEst.textContent = d.est;
   modalList.innerHTML = d.items.map((i) => `<li>${i}</li>`).join('');
   overlay.hidden = false;
+  document.getElementById('modalClose').focus();
 }
-function closeModal() { overlay.hidden = true; }
+function closeModal() {
+  overlay.hidden = true;
+  if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+}
 
 document.querySelectorAll('[data-modal]').forEach((el) => {
   el.addEventListener('click', () => openModal(el.dataset.modal));
@@ -44,7 +49,9 @@ overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
 document.getElementById('hamburger').addEventListener('click', () => {
-  document.getElementById('navLinks').classList.toggle('open');
+  const nav = document.getElementById('navLinks');
+  const open = nav.classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', String(open));
 });
 document.getElementById('navReportBtn').addEventListener('click', () => {
   document.getElementById('pengaduan').scrollIntoView({ behavior: 'smooth' });
@@ -53,16 +60,28 @@ document.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('cli
   document.getElementById('navLinks').classList.remove('open');
 }));
 
+let lastFocus = null;
 const filterBtns = document.querySelectorAll('.filter-btn');
+function applyFilter(f) {
+  document.querySelectorAll('.project-card').forEach((card) => {
+    const show = f === 'all' || card.dataset.cat === f;
+    if (show) {
+      card.classList.remove('hiding');
+      card.style.display = '';
+    } else {
+      card.classList.add('hiding');
+      setTimeout(() => { if (card.classList.contains('hiding')) card.style.display = 'none'; }, 300);
+    }
+  });
+}
 filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     filterBtns.forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('.project-card').forEach((card) => {
-      const show = f === 'all' || card.dataset.cat === f;
-      card.style.display = show ? '' : 'none';
-    });
+    applyFilter(btn.dataset.filter);
+  });
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
   });
 });
 
