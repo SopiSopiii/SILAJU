@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="assets/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -39,6 +39,10 @@
         <a href="#pengaduan">Pengaduan</a>
       </nav>
       <button class="nav-cta" id="navReportBtn" type="button">Lapor Kerusakan</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle tema gelap/terang" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
       <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
@@ -47,32 +51,34 @@
 
   <main>
     <!-- HERO -->
-    <section id="beranda" class="hero blueprint">
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <span class="pill"><span class="dot" aria-hidden="true"></span>Bidang Jalan &amp; Jembatan • Dinas PUPR Kota Banjarmasin</span>
-          <h1>Mewujudkan Konektivitas Jalan &amp; Jembatan yang Andal di Kota Seribu Sungai.</h1>
-          <p class="hero-sub">Layanan pemeliharaan jalan kota, rehabilitasi jembatan, dan rekomendasi teknis infrastruktur terpadu untuk masyarakat Banjarmasin.</p>
-          <div class="hero-cta">
-            <a class="btn btn-accent" href="#pengaduan">Lapor Kerusakan Sekarang</a>
-            <a class="btn btn-outline" href="#layanan">Lihat Layanan &amp; SOP</a>
-          </div>
+    <section id="beranda" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-gradient"></div>
+        <canvas id="heroStars" class="hero-stars"></canvas>
+        <div class="hero-meteor"></div>
+        <div class="hero-noise"></div>
+        <div class="hero-orb hero-orb-a"></div>
+        <div class="hero-orb hero-orb-b"></div>
+      </div>
+      <div class="container hero-inner">
+        <p class="hero-eyebrow reveal"><span class="eyebrow-dot"></span>Sistem Informasi Bidang Jalan &amp; Jembatan</p>
+        <h1 class="hero-title reveal">
+          <span class="title-line">Infrastruktur</span>
+          <span class="title-line"><em>Andal,</em> Digital</span>
+          <span class="title-line">Terpadu.</span>
+        </h1>
+        <p class="hero-sub reveal">Layanan pemeliharaan jalan kota, rehabilitasi jembatan, dan rekomendasi teknis infrastruktur untuk masyarakat Banjarmasin.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="#layanan">Jelajahi Layanan <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="btn btn-ghost" id="heroReportBtn" type="button"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Lapor Kerusakan</button>
         </div>
-        <div class="hero-visual">
-          <div class="telemetry" aria-label="Status kesiapsiagaan bidang">
-            <div class="tel-row"><span>Unit Reaksi Cepat (TRC)</span><strong>Siaga</strong></div>
-            <div class="tel-row"><span>Cakupan Wilayah</span><strong>5 Kecamatan</strong></div>
-            <div class="tel-row"><span>Kanal Aduan</span><strong>WA &amp; SP4N-LAPOR!</strong></div>
-            <svg class="bridge" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-              <path class="bridge-arc" d="M10 90 Q130 10 250 90" fill="none" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round"/>
-              <line x1="10" y1="90" x2="250" y2="90" stroke="#F59E0B" stroke-width="2"/>
-              <rect x="60" y="60" width="4" height="30" fill="#1E3A8A"/>
-              <rect x="128" y="38" width="4" height="52" fill="#1E3A8A"/>
-              <rect x="196" y="60" width="4" height="30" fill="#1E3A8A"/>
-            </svg>
-          </div>
+        <div class="hero-meta reveal">
+          <div class="hero-meta-item"><span class="meta-val">24/7</span><span class="meta-label">Aduan aktif</span></div>
+          <div class="hero-meta-item"><span class="meta-val">5</span><span class="meta-label">Kecamatan</span></div>
+          <div class="hero-meta-item"><span class="meta-val">1</span><span class="meta-label">Portal terpadu</span></div>
         </div>
       </div>
+      <a class="hero-scroll" href="#data" aria-label="Scroll ke bawah"><span>Scroll</span><svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="22" rx="7"/><circle cx="8" cy="7" r="1.5" fill="currentColor" stroke="none"><animate attributeName="cy" values="7;13;7" dur="1.8s" repeatCount="indefinite"/></circle></svg></a>
     </section>
 
     <!-- DATA / BENTO -->

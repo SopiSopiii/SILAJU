@@ -10,6 +10,23 @@
   doc.classList.add('js');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ---------- Dark / light theme ----------
+  const themeToggle = document.getElementById('themeToggle');
+  const applyTheme = (theme) => {
+    doc.setAttribute('data-theme', theme);
+    if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  };
+  const storedTheme = localStorage.getItem('silaju-theme');
+  applyTheme(storedTheme === 'dark' ? 'dark' : 'light');
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches && !storedTheme) {
+    applyTheme('dark');
+  }
+  themeToggle?.addEventListener('click', () => {
+    const next = doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('silaju-theme', next);
+  });
+
   // ---------- Scroll progress ----------
   const progressBar = document.querySelector('.scroll-progress');
   let scrollRaf = 0;
@@ -60,6 +77,9 @@
   navLinks?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeNav));
   navReportBtn?.addEventListener('click', () => {
     closeNav();
+    document.getElementById('pengaduan')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+  document.getElementById('heroReportBtn')?.addEventListener('click', () => {
     document.getElementById('pengaduan')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
   });
 
@@ -263,4 +283,76 @@
     ].join('\n');
     window.open(`https://wa.me/62882020888391?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   });
+  // ---------- Custom cursor + parallax (Xaviera-style) ----------
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (finePointer && !reducedMotion) {
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    dot.className = 'cursor-dot';
+    ring.className = 'cursor-ring';
+    document.body.append(dot, ring);
+    document.body.classList.add('custom-cursor');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    const tickCursor = () => {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      dot.style.transform = `translate3d(${mx - 3}px, ${my - 3}px, 0)`;
+      ring.style.transform = `translate3d(${rx - 17}px, ${ry - 17}px, 0)`;
+      requestAnimationFrame(tickCursor);
+    };
+    requestAnimationFrame(tickCursor);
+    const hoverTargets = 'a, button, .card, .bento-card, .service-card, .hero-meta-item';
+    document.querySelectorAll(hoverTargets).forEach((el) => {
+      el.addEventListener('mouseenter', () => ring.classList.add('is-hover'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('is-hover'));
+    });
+  }
+
+  // ---------- Hero stars canvas ----------
+  const starsCanvas = document.getElementById('heroStars');
+  if (starsCanvas && !reducedMotion) {
+    const ctx = starsCanvas.getContext('2d');
+    let w = 0, h = 0;
+    const resize = () => { w = starsCanvas.width = starsCanvas.offsetWidth * devicePixelRatio; h = starsCanvas.height = starsCanvas.offsetHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
+    resize();
+    window.addEventListener('resize', resize);
+    const stars = Array.from({ length: 90 }, () => ({
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      r: Math.random() * 1.3 + 0.3,
+      a: Math.random() * 0.6 + 0.2,
+      s: Math.random() * 0.0006 + 0.0002,
+    }));
+    const drawStars = () => {
+      ctx.clearRect(0, 0, starsCanvas.offsetWidth, starsCanvas.offsetHeight);
+      stars.forEach((st) => {
+        st.a += st.s;
+        if (st.a > 0.9 || st.a < 0.15) st.s *= -1;
+        ctx.globalAlpha = st.a;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(st.x / 100 * starsCanvas.offsetWidth, st.y / 100 * starsCanvas.offsetHeight, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    };
+    requestAnimationFrame(drawStars);
+  }
+
+  // ---------- Parallax (hero orbs) ----------
+  if (!reducedMotion) {
+    const orbs = document.querySelectorAll('.hero-orb');
+    let parRaf = 0;
+    window.addEventListener('scroll', () => {
+      if (parRaf) return;
+      parRaf = requestAnimationFrame(() => {
+        parRaf = 0;
+        const y = window.scrollY;
+        orbs.forEach((o, i) => {
+          o.style.transform = `translate3d(0, ${y * (i === 0 ? 0.18 : -0.12)}px, 0)`;
+        });
+      });
+    }, { passive: true });
+  }
 })();
