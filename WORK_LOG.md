@@ -65,3 +65,8 @@ Temuan:
 - Konfigurasi proyek `opencode.json`: `explore` & `explorer` → `9router/oc/mimo-v2.6-flash-free` (cepat); `general` → `9router/combo-ilmu-pkl` (reasoning). Model utama tetap `9router/combo-ilmu-pkl`.
 - Konfigurasi global `~/.config/opencode/opencode.json`: `model` → `9router/combo-ilmu-pkl`; `agent.explorer.model` → `9router/oc/mimo-v2.6-flash-free`.
 - Verifikasi: dispatch subagent `explore`, `explorer`, `general` balas `OK`. Mode Hemat swarm: `@researcher`/`@designer` → `explore`; `@builder`/`@reviewer` → `general`.
+
+## Aset & Meta (2026-11-29)
+- Logo final dicek di `assets/logo-placeholder.svg`: ikon jembatan (arch + pilar) + jalan kuning konstruksi, warna brand #1E3A8A/#F59E0B — sesuai WORK_LOG sebelumnya.
+- `assets/og-image.png` (1200×630) ditambah: kartu sosial ber-gradasi biru brand + judul SILAJU + subtitle + ikon jembatan kecil.
+- `index.html`: tambah `og:image`, `og:image:width/height`, `twitter:card`, `twitter:image`.
