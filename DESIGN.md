@@ -38,20 +38,30 @@ Konsep visual **SILAJU** mengusung tema **"Architectural Blueprint meets Modern 
 ---
 
 ### 2.2 Tipografi (Typography Scale)
-Menggunakan kombinasi dua jenis huruf dari Google Fonts untuk menyeimbangkan karakter modern dan keterbacaan dokumen resmi:
+Menggunakan kombinasi tiga jenis huruf dari Google Fonts untuk menyeimbangkan karakter editorial, keterbacaan dokumen resmi, dan label teknis:
 
-* **Display & Headings:** `'Plus Jakarta Sans', sans-serif` (Weight: `600`, `700`, `800`)
-* **Body, UI & Tabular Numbers:** `'Inter', sans-serif` (Weight: `400`, `500`, `600`)
+* **Display & Headings:** `'DM Serif Display', serif` (Weight: `400`, italic accent)
+* **Body, UI & Tabular Numbers:** `'Space Grotesk', sans-serif` (Weight: `400`, `500`, `600`, `700`)
+* **Labels / Mono:** `'JetBrains Mono', monospace` (Weight: `400`, `500`)
 
 | Elemen | Font Family | Ukuran (Fluid `clamp`) | Line Height | Letter Spacing |
 | :--- | :--- | :--- | :--- | :--- |
-| **Hero Title (H1)** | Plus Jakarta Sans | `clamp(2rem, 4vw, 3.25rem)` | `1.15` | `-0.03em` |
-| **Section Title (H2)** | Plus Jakarta Sans | `clamp(1.5rem, 2.5vw, 2.25rem)` | `1.25` | `-0.02em` |
-| **Card Title (H3)** | Plus Jakarta Sans | `1.25rem` (`20px`) | `1.35` | `-0.01em` |
-| **Body Large (Subtitle)** | Inter | `1.125rem` (`18px`) | `1.6` | `0` |
-| **Body Regular** | Inter | `0.95rem` (`15.2px`) | `1.6` | `0` |
-| **Stat Numbers** | Inter (`tabular-nums`) | `clamp(2rem, 3.5vw, 2.75rem)` | `1.1` | `-0.02em` |
-| **Badge / Eyebrow** | Inter (Uppercase) | `0.75rem` (`12px`) | `1.2` | `0.08em` |
+| **Hero Title (H1)** | DM Serif Display | `clamp(3.4rem, 9vw, 7.4rem)` | `0.94` | `-0.02em` |
+| **Section Title (H2)** | DM Serif Display | `clamp(1.5rem, 2.5vw, 2.25rem)` | `1.25` | `-0.02em` |
+| **Card Title (H3)** | DM Serif Display | `1.25rem` (`20px`) | `1.35` | `-0.01em` |
+| **Body Large (Subtitle)** | Space Grotesk | `1.125rem` (`18px`) | `1.7` | `0` |
+| **Body Regular** | Space Grotesk | `0.95rem` (`15.2px`) | `1.6` | `0` |
+| **Stat Numbers** | DM Serif Display (`tabular-nums`) | `clamp(2rem, 3.5vw, 2.75rem)` | `1.1` | `-0.02em` |
+| **Badge / Eyebrow** | JetBrains Mono (Uppercase) | `0.72rem` (`11.5px`) | `1.2` | `0.14em` |
+
+### 2.3 Mode Gelap (Dark Mode)
+Token override di `html[data-theme="dark"]`:
+* `--color-bg-canvas`: `#0B1220`
+* `--color-bg-surface`: `#111827`
+* `--color-text-main`: `#E5E7EB`
+* `--color-text-muted`: `#9CA3AF`
+* `--color-border`: `rgba(255,255,255,0.12)`
+* Toggle disimpan di `localStorage` (`silaju-theme`) + mengikuti `prefers-color-scheme`.
 
 ---
 
@@ -69,8 +79,9 @@ Diterapkan pada area *Hero* dan bagian belakang *Bento Grid* menggunakan kombina
 Pada kartu statistik utama dan kartu katalog layanan, sudut kiri atas dan kanan bawah diberi pseudo-elemen (`::before` dan `::after`) berbentuk tanda siku atau titik koordinat kecil (`+`) berwarna `#F59E0B` dan `#1E3A8A`. Elemen mikro ini menyerupai lembar kerja gambar konstruksi (*engineering blueprint*) dan langsung membedakan tampilan dari *template* web biasa.
 
 ### 3.3 Bilah Navigasi Glassmorphism & Indikator Progres Scroll
-* **Navbar:** Tinggi `72px`, posisi `sticky top: 0`, latar `rgba(255, 255, 255, 0.82)` dengan `backdrop-filter: blur(14px)` dan garis bawah `1px solid var(--color-border)`.
+* **Navbar:** Tinggi `72px`, posisi `sticky top: 0`, latar `rgba(255, 255, 255, 0.72)` (light) / `rgba(11, 18, 32, 0.72)` (dark) dengan `backdrop-filter: blur(16px)` dan garis bawah `1px solid var(--color-border)`. Brand serif DM Serif Display.
 * **Top Accent Bar:** Garis tipis `3px` di paling atas layar dengan gradien `#1E3A8A` menuju `#F59E0B` sebagai penanda identitas visual instansi.
+* **Hero (Xaviera-inspired):** Gradient mesh `#1E3A8A → #0B1220`, noise texture, stars canvas, meteor, orbs, parallax; editorial title (DM Serif Display) + eyebrow mono.
 
 ---
 
