@@ -70,3 +70,13 @@ Temuan:
 - Logo final dicek di `assets/logo-placeholder.svg`: ikon jembatan (arch + pilar) + jalan kuning konstruksi, warna brand #1E3A8A/#F59E0B — sesuai WORK_LOG sebelumnya.
 - `assets/og-image.png` (1200×630) ditambah: kartu sosial ber-gradasi biru brand + judul SILAJU + subtitle + ikon jembatan kecil.
 - `index.html`: tambah `og:image`, `og:image:width/height`, `twitter:card`, `twitter:image`.
+
+## Redesign UI (Xaviera-inspired) (2026-11-29)
+- Tipografi: DM Serif Display (heading) + Space Grotesk (body) + JetBrains Mono (label/mono).
+- Dark mode: toggle + localStorage + system preference, token override di `html[data-theme="dark"]`.
+- Hero baru: gradient mesh, noise, stars canvas, meteor, orbs, parallax, editorial title, CTA/meta, scroll cue.
+- Custom cursor (pointer fine, reduced-motion aware), parallax orbs, smooth scroll native.
+- Navbar glassy + brand serif; buttons pill; bento/service typography + hover border.
+- Service-card hover, textarea background, mobile nav dark mode.
+- Aset: og-image 1200×630 (sebelumnya), meta sosial.
+- Commit: ef4b9a7 (pushed ke origin/master).
