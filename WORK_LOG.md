@@ -59,3 +59,9 @@ Temuan:
 2. Pertimbangkan `og:image` jika sudah ada aset visual final.
 3. Jika ingin swarm paralel benar-benar, perbaiki konfigurasi model subagent di opencode (model valid di gateway) — atau lanjutkan inline.
 4. Commit `PRODUCT.md`, `WORK_LOG.md`, dan perubahan UI polish.
+
+## Perbaikan Swarm Model (2026-11-29)
+- Akar masalah: model default `inclusionai/ling-3.2-flash:free` (tanpa prefix `kc/`) tidak tersedia di gateway `9router` → `model_not_found`. Gateway `kc/inclusionai/ling-3.2-flash:free` ada di daftar tapi upstream mengembalikan 404; diganti ke model yang teruji.
+- Konfigurasi proyek `opencode.json`: `explore` & `explorer` → `9router/oc/mimo-v2.6-flash-free` (cepat); `general` → `9router/combo-ilmu-pkl` (reasoning). Model utama tetap `9router/combo-ilmu-pkl`.
+- Konfigurasi global `~/.config/opencode/opencode.json`: `model` → `9router/combo-ilmu-pkl`; `agent.explorer.model` → `9router/oc/mimo-v2.6-flash-free`.
+- Verifikasi: dispatch subagent `explore`, `explorer`, `general` balas `OK`. Mode Hemat swarm: `@researcher`/`@designer` → `explore`; `@builder`/`@reviewer` → `general`.
