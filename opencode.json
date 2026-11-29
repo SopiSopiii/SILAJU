@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "9router/combo-ilmu-pkl",
+  "agents": {
+    "explore": {
+      "model": "9router/oc/mimo-v2.6-flash-free",
+      "mode": "subagent"
+    },
+    "explorer": {
+      "model": "9router/oc/mimo-v2.6-flash-free",
+      "mode": "subagent"
+    },
+    "general": {
+      "model": "9router/combo-ilmu-pkl",
+      "mode": "subagent"
+    }
+  },
+  "mcp": {
+    "uxpilot": {
+      "type": "remote",
+      "url": "https://mcp.uxpilot.net/mcp",
+      "enabled": true
+    }
+  }
+}
