@@ -17,6 +17,8 @@ Sesi fokus pada inisialisasi konteks produk (`impeccable init`) untuk proyek SIL
 
 ## File Dibuat / Diubah
 - `PRODUCT.md` (baru, root) — konteks produk: platform web, primary user warga umum pelapor, positioning pelaporan cepat tanpa login + WhatsApp auto-formatter, constraint durable hanya identitas instansi (visual boleh berubah), capabilities F1–F7, evidence, principles, a11y.
+- `js/main.js` — nomor WhatsApp diganti dari simulasi `6281200000000` ke nomor riil `62882020888391`.
+- `assets/logo-placeholder.svg` + favicon inline — logo final didesain ulang: ikon jembatan (arch + pilar) di atas jalan kuning konstruksi, warna brand (#1E3A8A/#F59E0B). Lebih unik & terbaca sebagai SILAJU (jalan & jembatan).
 - `assets/img/pantauan-01..06.jpg` (baru) — 6 foto dokumentasi lapangan dari Pexels (lisensi gratis, atribusi tidak wajib): 01 road roller aspal (Hasan Basri), 02 konstruksi jembatan aerial (Pasar Lama), 03 street paving (Pangeran Antasari), 04 konstruksi jembatan aerial (Sungai Jingah), 05 aerial highway (Ahmad Yani), 06 paved road under construction (Antasari).
 - `index.html` — tambah favicon (data SVG), meta theme-color, OG title/description/type; modal dialog diberi `aria-describedby="modalEst"`; icon layanan diubah dari tile di atas heading menjadi inline icon + heading; 6 `img src` placeholder diganti ke `assets/img/pantauan-*.jpg`.
 - `css/style.css` — hero pill diubah dari chip uppercase ke eyebrow dengan border-left accent (lebih tenang, bukan badge AI generik); `.svc-num` kontras diperbaiki (`text-muted`); `.svc-icon` diubah dari 48x48 tile ke inline icon.
@@ -28,7 +30,7 @@ Subagent swarm gagal: model default `inclusionai/ling-3.2-flash:free` tidak ters
 Temuan:
 - File & peran: `index.html` (315 awal), `css/style.css` (731 awal), `js/main.js` (266), `DESIGN.md` (189), `PRD.md` (139), `PRODUCT.md` (58).
 - Cakupan PRD F1–F7: semua ada. Design tokens `:root`: lengkap. JS features (modal focus trap/Esc, filter, counter, WhatsApp, hamburger, scroll progress, reveal): lengkap. Responsive 1023/767 + `overflow-x:hidden`: ada.
-- Gaps (prioritas): (1) foto placeholder → **resolved** (diganti 6 foto Pexels di assets/img/pantauan-*.jpg), (2) nomor WA simulasi `6281200000000` (masih simulasi, butuh nomor riil), (3) Bento F3: PRD "4 kartu" vs implementasi 3 kartu + 1 strip, (4) `design.md` huruf kecil → **resolved** (rename ke `DESIGN.md`), (5) favicon / meta OG → **resolved**.
+- Gaps (prioritas): (1) foto placeholder → **resolved** (6 foto Pexels), (2) nomor WA → **resolved** (`62882020888391`), (3) Bento F3: PRD "4 kartu" vs implementasi 3 kartu + 1 strip, (4) `design.md` huruf kecil → **resolved** (rename `DESIGN.md`), (5) favicon / meta OG → **resolved**, (6) logo final → **resolved** (ikon jembatan SILAJU).
 - AI-slop risks: pasangan font Plus Jakarta Sans + Inter (dipin DESIGN.md — pertahankan), green pulse dot, gradient bento primary, placeholder images terbaca "template", radius/shadow kartu seragam.
 - Verdict: codebase lengkap & sesuai PRD/design; sisa = polish + aset riil, bukan build dari nol.
 

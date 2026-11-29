@@ -261,6 +261,6 @@
       '',
       'Mohon ditindaklanjuti. Terima kasih.'
     ].join('\n');
-    window.open(`https://wa.me/6281200000000?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/62882020888391?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   });
 })();
