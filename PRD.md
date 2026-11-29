@@ -104,7 +104,7 @@ Menampilkan 4 kartu layanan utama yang relevan dengan tugas pokok Bidang Jalan d
 ```text
 silaju-pupr-bjm/
 ├── PRD.md                     # Dokumen kebutuhan produk
-├── design.md                  # Dokumen sistem desain & UI/UX
+├── DESIGN.md                  # Dokumen sistem desain & UI/UX
 ├── index.html                 # Struktur semantik seluruh section & modal SOP
 ├── css/
 │   └── style.css              # Variabel warna, pola blueprint, Bento Grid, & responsivitas
@@ -123,7 +123,7 @@ silaju-pupr-bjm/
 
 | Tahap | Alokasi Waktu | Fokus Pengerjaan | Hasil Akhir Tahap |
 | :--- | :--- | :--- | :--- |
-| **Tahap 1: Setup & Struktur** | $1,5\text{ Jam}$ | Membuat folder proyek, menyimpan `PRD.md` dan `design.md`, serta menulis struktur lengkap `index.html`. | Kerangka HTML seluruh 7 fitur selesai dan terstruktur. |
+| **Tahap 1: Setup & Struktur** | $1,5\text{ Jam}$ | Membuat folder proyek, menyimpan `PRD.md` dan `DESIGN.md`, serta menulis struktur lengkap `index.html`. | Kerangka HTML seluruh 7 fitur selesai dan terstruktur. |
 | **Tahap 2: Styling Kompleks** | $3,5\text{ Jam}$ | Membangun `style.css`: variabel warna PUPR, pola latar *blueprint*, *glassmorphism navbar*, *Bento Grid*, dan aturan responsif HP. | Tampilan visual halaman utuh dan responsif di desktop maupun HP. |
 | **Tahap 3: Interaktivitas JS** | $2\text{ Jam}$ | Menulis `main.js`: fungsi buka/tutup modal SOP, filter kategori Jalan/Jembatan, animasi angka statistik, dan generator pesan WhatsApp. | Seluruh tombol, modal, filter, dan form berfungsi tanpa *error*. |
 | **Tahap 4: QA & Vercel Deploy** | $1\text{ Jam}$ | Pengujian klik di mode layar HP/laptop, perapian teks/ejaan instansi, push ke GitHub, dan deploy ke **Vercel**. | Tautan publik aktif dan siap dipresentasikan ke pembimbing. |

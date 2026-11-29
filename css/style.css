@@ -254,15 +254,15 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--color-primary-light);
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--color-accent);
+  background: none;
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .dot {
   width: 8px;
@@ -430,21 +430,18 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   position: absolute;
   top: 18px;
   right: 20px;
-  color: var(--color-text-light);
+  color: var(--color-text-muted);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
 .svc-icon {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 16px;
-  border-radius: var(--radius-md);
-  background: var(--color-primary-light);
+  margin-right: 10px;
   color: var(--color-primary);
+  vertical-align: -4px;
 }
+.svc-icon svg { width: 20px; height: 20px; }
 .service-card h3 {
   margin: 0 0 8px;
   padding-right: 28px;
